@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Success Oloyede — Medical Content Writing Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&family=Inconsolata:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --void: #060c12;
+    --deep: #0d1b2a;
+    --panel: #111d2b;
+    --border: #1e2e3e;
+    --teal: #1a9e8f;
+    --teal-dim: #0f6b60;
+    --amber: #d4922a;
+    --text: #d8e4ee;
+    --muted: #6a8099;
+    --light: #eaf2f8;
+    --white: #f5fafd;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--void);
+    color: var(--text);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.75;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--deep);
+    border-bottom: 1px solid var(--border);
+    padding: 72px 56px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 80% 50%, rgba(26,158,143,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .header-badge {
+    font-family: 'Inconsolata', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .header-badge::before {
+    content: '';
+    display: inline-block;
+    width: 28px; height: 1px;
+    background: var(--teal);
+  }
+  .header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 5.5vw, 62px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    color: var(--white);
+    margin-bottom: 18px;
+  }
+  .header h1 em {
+    font-style: italic;
+    color: var(--teal);
+  }
+  .header-desc {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 580px;
+    line-height: 1.7;
+    margin-bottom: 36px;
+  }
+  .header-credentials {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+  .cred-pill {
+    font-family: 'Inconsolata', monospace;
+    font-size: 10.5px;
+    letter-spacing: 1px;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .cred-pill.active {
+    border-color: var(--teal-dim);
+    color: var(--teal);
+    background: rgba(26,158,143,0.06);
+  }
+  .header-contact {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .header-contact a {
+    font-family: 'Inconsolata', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+  .header-contact a:hover { color: var(--teal); }
+
+  /* ── NAV ── */
+  .nav {
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    padding: 0 56px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a {
+    display: block;
+    padding: 16px 22px;
+    font-family: 'Inconsolata', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .nav a:hover { color: var(--teal); border-color: var(--teal); }
+
+  /* ── PIECE ── */
+  .piece {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 88px 56px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .piece-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+  .piece-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--border);
+    flex-shrink: 0;
+    letter-spacing: -2px;
+  }
+  .piece-meta-block { display: flex; flex-direction: column; gap: 5px; padding-top: 10px; }
+  .piece-format {
+    font-family: 'Inconsolata', monospace;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+  .piece-audience {
+    font-family: 'Inconsolata', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .piece h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 3.5vw, 38px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--white);
+    margin-bottom: 10px;
+    letter-spacing: -0.3px;
+  }
+  .piece h2 em { font-style: italic; color: var(--teal); }
+
+  .piece-standfirst {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 40px;
+    padding-left: 20px;
+    border-left: 2px solid var(--teal-dim);
+  }
+
+  .piece-body p {
+    font-size: 15.5px;
+    line-height: 1.9;
+    color: var(--text);
+    margin-bottom: 22px;
+  }
+  .piece-body p:first-child::first-letter {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 62px;
+    font-weight: 700;
+    float: left;
+    line-height: 0.82;
+    margin: 6px 10px -2px 0;
+    color: var(--teal);
+  }
+  .piece-body h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--white);
+    margin: 40px 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .piece-body h3::before {
+    content: '';
+    display: inline-block;
+    width: 18px; height: 1px;
+    background: var(--teal);
+    flex-shrink: 0;
+  }
+
+  .piece-body ul, .piece-body ol {
+    margin: 0 0 22px 24px;
+  }
+  .piece-body li {
+    margin-bottom: 9px;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--text);
+  }
+
+  blockquote {
+    border-left: 3px solid var(--teal);
+    background: var(--panel);
+    padding: 22px 28px;
+    margin: 36px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--light);
+  }
+
+  .clinical-note {
+    background: rgba(26,158,143,0.07);
+    border: 1px solid var(--teal-dim);
+    border-left: 4px solid var(--teal);
+    padding: 22px 28px;
+    margin: 32px 0;
+    border-radius: 0 2px 2px 0;
+  }
+  .clinical-note-label {
+    font-family: 'Inconsolata', monospace;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+  .clinical-note p {
+    font-size: 14.5px !important;
+    color: rgba(216,228,238,0.85) !important;
+    margin: 0 !important;
+    line-height: 1.7 !important;
+  }
+  .clinical-note p::first-letter { all: unset; }
+
+  .warning-box {
+    background: rgba(212,146,42,0.07);
+    border: 1px solid rgba(212,146,42,0.25);
+    border-left: 4px solid var(--amber);
+    padding: 22px 28px;
+    margin: 32px 0;
+  }
+  .warning-box-label {
+    font-family: 'Inconsolata', monospace;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 8px;
+  }
+  .warning-box p {
+    font-size: 14.5px !important;
+    color: rgba(216,228,238,0.8) !important;
+    margin: 0 !important;
+  }
+  .warning-box p::first-letter { all: unset; }
+
+  .data-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    margin: 36px 0;
+    border: 1px solid var(--border);
+  }
+  .data-cell {
+    background: var(--panel);
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .data-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--teal);
+    line-height: 1;
+    display: block;
+  }
+  .data-label {
+    font-family: 'Inconsolata', monospace;
+    font-size: 9.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 6px;
+    display: block;
+    line-height: 1.4;
+  }
+
+  .piece-footer {
+    margin-top: 52px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .piece-byline {
+    font-family: 'Inconsolata', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.3px;
+  }
+  .piece-byline strong { color: var(--light); }
+  .piece-tag {
+    font-family: 'Inconsolata', monospace;
+    font-size: 9.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    color: var(--muted);
+  }
+
+  /* ── CTA ── */
+  .cta {
+    background: var(--teal-dim);
+    padding: 80px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(26,158,143,0.3) 0%, transparent 70%);
+  }
+  .cta h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(26px, 4.5vw, 50px);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .cta p {
+    font-size: 15px;
+    color: rgba(245,250,253,0.75);
+    margin-bottom: 36px;
+    max-width: 460px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+  }
+  .cta-buttons {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .cta-btn {
+    font-family: 'Inconsolata', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .cta-btn.primary { background: var(--white); color: var(--teal-dim); }
+  .cta-btn.secondary { border: 1px solid rgba(245,250,253,0.35); color: var(--white); }
+  .cta-btn:hover { opacity: 0.85; transform: translateY(-2px); }
+
+  strong { font-weight: 500; color: var(--light); }
+  em { font-style: italic; }
+
+  @media (max-width: 640px) {
+    .header, .piece, .nav, .cta { padding-left: 24px; padding-right: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-badge">Medical Content Writing Portfolio</div>
+  <h1>Clinical precision.<br><em>Human clarity.</em><br>Evidence at the centre.</h1>
+  <p class="header-desc">Five full-length medical writing samples spanning patient education, clinical analysis, pharmacology, public health, and health technology — by a medical student who writes.</p>
+  <div class="header-credentials">
+    <span class="cred-pill active">MBBS Student · University of Ibadan</span>
+    <span class="cred-pill active">Active Clinical Training</span>
+    <span class="cred-pill">Anatomy · Physiology · Pharmacology · Pathology</span>
+    <span class="cred-pill">5+ Years Writing Experience</span>
+  </div>
+  <div class="header-contact">
+    <a href="mailto:oloyedesuccess64@gmail.com">oloyedesuccess64@gmail.com</a>
+    <a href="https://linkedin.com/in/success-oloyede-249109303" target="_blank">LinkedIn</a>
+    <a href="tel:+2349030184102">+234 903 018 4102</a>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#med1">01 · Patient Education</a>
+  <a href="#med2">02 · Pharmacology</a>
+  <a href="#med3">03 · Public Health</a>
+  <a href="#med4">04 · Clinical Explainer</a>
+  <a href="#med5">05 · Health Tech</a>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PIECE 1 — PATIENT EDUCATION: Type 2 Diabetes
+═══════════════════════════════════════════════════════ -->
+<article class="piece" id="med1">
+  <div class="piece-header">
+    <div class="piece-num">01</div>
+    <div class="piece-meta-block">
+      <span class="piece-format">Patient Education · Health Platform</span>
+      <span class="piece-audience">Audience: Newly Diagnosed Patients · Lay Reader</span>
+    </div>
+  </div>
+
+  <h2>You've Been Diagnosed with<br>Type 2 Diabetes.<br><em>Here Is What That Actually Means.</em></h2>
+  <p class="piece-standfirst">A diagnosis is not a sentence. It is information — and information, understood correctly, is the most powerful tool you have for managing what comes next.</p>
+
+  <div class="piece-body">
+    <p>When a doctor tells you that you have Type 2 diabetes, the word that most people hear first is not "Type 2." It is not "diabetes." It is something louder and less medical: a fear of everything that word implies. Blindness. Amputations. Kidney failure. The image is often decades out of date, borrowed from a time when the condition was poorly understood and even more poorly managed. The reality, for a patient who understands their diagnosis and takes an active role in managing it, is considerably different — and considerably more manageable than that first moment in the doctor's office suggests.</p>
+
+    <p>Type 2 diabetes is a condition in which the body either does not produce enough insulin, does not use insulin effectively, or both. Insulin is a hormone produced by the pancreas whose job is to act as a key — unlocking cells so that glucose from the food you eat can enter them and be used for energy. When that key does not work properly, glucose accumulates in the bloodstream instead. Over time, chronically elevated blood glucose damages blood vessels and nerves throughout the body, which is where the complications your doctor may have mentioned originate.</p>
+
+    <h3>Why Your Body Stopped Responding to Insulin</h3>
+    <p>In the majority of Type 2 cases, the process begins with insulin resistance — a state in which the body's cells gradually become less sensitive to insulin's signal. The pancreas compensates by producing more insulin. For years, sometimes decades, this compensation holds. Blood glucose remains in a broadly normal range while the pancreas works progressively harder. Eventually, the compensatory mechanism is exhausted: insulin production can no longer keep pace with resistance, and blood glucose begins to rise into the diabetic range.</p>
+
+    <p>Several factors accelerate this process: excess body weight (particularly adiposity concentrated around the abdomen), physical inactivity, a diet consistently high in refined carbohydrates, genetic predisposition, and age. None of these factors is a moral failing. They are biological inputs, and they respond to biological intervention.</p>
+
+    <div class="clinical-note">
+      <div class="clinical-note-label">Clinical Note</div>
+      <p>HbA1c — glycated haemoglobin — is the primary diagnostic and monitoring marker for Type 2 diabetes. It reflects average blood glucose over the previous two to three months. A reading of 48 mmol/mol (6.5%) or above confirms the diagnosis. Your target range once diagnosed is typically below 53 mmol/mol (7%), though this varies by individual clinical profile.</p>
+    </div>
+
+    <h3>What the Numbers Mean</h3>
+    <p>Your management will be guided by several measurements you will become increasingly familiar with. <strong>Blood glucose</strong>, measured in mmol/L (millimoles per litre), shows your glucose level at the moment of testing. A fasting reading above 7.0 mmol/L on two separate occasions confirms diabetes. <strong>HbA1c</strong>, measured as a percentage or in mmol/mol, gives a longer-term picture and is the primary tool your doctor uses to assess how well your diabetes is controlled over time.</p>
+
+    <p>These numbers are not verdicts. They are readings. A high HbA1c at diagnosis is not a measure of failure — it reflects a biological process that has been developing silently for years before the diagnosis was made. What matters is the trend from here forward.</p>
+
+    <h3>The Evidence on Lifestyle Modification</h3>
+    <p>The most significant and most underemphasised fact about Type 2 diabetes is this: for a substantial proportion of patients, particularly those diagnosed early, the condition can be put into remission through sustained lifestyle modification. The NHS Diabetes Prevention Programme, the DiRECT trial, and extensive subsequent research have all demonstrated that a reduction in body weight of 10–15%, combined with a dietary approach that reduces refined carbohydrate load, can normalise blood glucose without medication in a meaningful percentage of cases.</p>
+
+    <blockquote>"Remission does not mean cure — the underlying predisposition remains, and vigilance remains necessary. But it does mean that for many patients, Type 2 diabetes is not an inevitably progressive condition. It is a condition that responds to deliberate management."</blockquote>
+
+    <h3>If Medication Is Prescribed</h3>
+    <p>Many patients are prescribed medication at diagnosis — most commonly <strong>metformin</strong>, the first-line oral agent for Type 2 diabetes in most international guidelines. Metformin works primarily by reducing hepatic glucose production (the liver's tendency to release excess glucose into the bloodstream) and improving peripheral insulin sensitivity. It does not cause hypoglycaemia (dangerously low blood sugar) on its own, it has a strong safety record extending over decades, and for many patients it carries benefits that extend beyond glucose control, including cardiovascular protection.</p>
+
+    <p>Medication is not a sign that lifestyle changes have failed or are unnecessary. It is a parallel tool, and for most patients the most effective outcomes arise from combining pharmacological and lifestyle approaches rather than treating them as alternatives.</p>
+
+    <div class="warning-box">
+      <div class="warning-box-label">Important</div>
+      <p>Never adjust your medication dose or stop taking prescribed diabetes medication without consulting your doctor. Some agents, particularly sulphonylureas and insulin, carry a risk of hypoglycaemia if doses are not managed correctly. If you experience symptoms of low blood sugar — trembling, sweating, confusion, or palpitations — treat immediately with fast-acting glucose and contact your healthcare team.</p>
+    </div>
+
+    <div class="data-row">
+      <div class="data-cell"><span class="data-num">537M</span><span class="data-label">adults living with diabetes globally (IDF, 2021)</span></div>
+      <div class="data-cell"><span class="data-num">~90%</span><span class="data-label">of diabetes cases are Type 2</span></div>
+      <div class="data-cell"><span class="data-num">46%</span><span class="data-label">of cases undiagnosed at any given time</span></div>
+      <div class="data-cell"><span class="data-num">15%</span><span class="data-label">weight loss associated with remission in DiRECT trial</span></div>
+    </div>
+  </div>
+
+  <div class="piece-footer">
+    <span class="piece-byline">By <strong>Success Oluwasegunfunmi Oloyede</strong> · Patient Education Sample</span>
+    <span class="piece-tag">Diabetes · Patient Ed · Health Platform</span>
+  </div>
+</article>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PIECE 2 — PHARMACOLOGY: NSAIDs Explainer
+═══════════════════════════════════════════════════════ -->
+<article class="piece" id="med2">
+  <div class="piece-header">
+    <div class="piece-num">02</div>
+    <div class="piece-meta-block">
+      <span class="piece-format">Pharmacology Explainer · Medical Education Platform</span>
+      <span class="piece-audience">Audience: Medical Students / Junior Clinicians</span>
+    </div>
+  </div>
+
+  <h2>NSAIDs: Mechanism, Selectivity,<br><em>and Why the GI Risk Is Not Negotiable</em></h2>
+  <p class="piece-standfirst">Non-steroidal anti-inflammatory drugs are among the most prescribed medications in the world — and among the most frequently misunderstood at a mechanistic level. Understanding why they work is inseparable from understanding why they cause harm.</p>
+
+  <div class="piece-body">
+    <p>NSAIDs occupy a peculiar position in clinical pharmacology: they are simultaneously among the most effective analgesic and anti-inflammatory agents available for a broad range of conditions, and among the most common causes of preventable drug-related morbidity in hospitalised patients. The paradox resolves when you understand the mechanism. The same pathway that produces the therapeutic effect produces the adverse effect. The two are not separable at the level of the drug's primary target — only at the level of tissue distribution and isoform selectivity.</p>
+
+    <h3>The COX Pathway</h3>
+    <p>The primary mechanism of all NSAIDs is inhibition of cyclooxygenase (COX) enzymes — specifically COX-1 and COX-2. These enzymes catalyse the conversion of arachidonic acid (released from cell membrane phospholipids by phospholipase A2 in response to cell damage or inflammatory stimuli) to prostaglandin H2, the precursor to a family of bioactive lipid mediators including prostaglandins, prostacyclin, and thromboxane A2.</p>
+
+    <p>The clinical consequences of blocking this pathway depend critically on <em>which</em> COX isoform is inhibited and <em>where</em>:</p>
+    <ul>
+      <li><strong>Prostaglandin E2 and I2</strong> sensitise nociceptors and produce the vasodilation and oedema characteristic of acute inflammation. Blocking their synthesis reduces pain, swelling, and local temperature — the core therapeutic effect.</li>
+      <li><strong>PGE2 in the hypothalamus</strong> mediates the febrile response to pyrogens. NSAID-mediated inhibition here produces the antipyretic effect.</li>
+      <li><strong>PGE2 and PGI2 in the gastric mucosa</strong> stimulate mucus secretion, bicarbonate production, and mucosal blood flow — the cytoprotective functions that maintain the integrity of the stomach lining against its own acid. When these prostaglandins are suppressed, the mucosa becomes vulnerable.</li>
+    </ul>
+
+    <div class="clinical-note">
+      <div class="clinical-note-label">COX Isoform Distribution — Key Points</div>
+      <p><strong>COX-1</strong> is constitutively expressed (always present) in most tissues, including gastric mucosa, platelets, and renal vasculature. It is primarily responsible for prostaglandin synthesis under baseline physiological conditions. <strong>COX-2</strong> is inducible — upregulated in response to inflammatory stimuli by cytokines including IL-1β and TNF-α. It is the dominant isoform at sites of inflammation and is also expressed constitutively in the kidney and central nervous system.</p>
+    </div>
+
+    <h3>Non-Selective vs. COX-2 Selective Inhibitors</h3>
+    <p>The classification of NSAIDs by COX selectivity has direct clinical implications. <strong>Non-selective NSAIDs</strong> — including ibuprofen, naproxen, diclofenac, and aspirin (at analgesic doses) — inhibit both COX-1 and COX-2. Their gastric toxicity derives primarily from COX-1 inhibition in the gastric mucosa. Platelet dysfunction — prolonged bleeding time — results from irreversible (aspirin) or reversible (other NSAIDs) inhibition of COX-1-mediated thromboxane A2 synthesis in platelets, which cannot regenerate the enzyme because they are anucleate.</p>
+
+    <p><strong>COX-2 selective inhibitors</strong> (coxibs: celecoxib, etoricoxib) were developed to preserve the anti-inflammatory efficacy of NSAIDs while reducing GI toxicity by sparing COX-1. They achieve this goal to a measurable degree — GI perforation and bleeding risk is lower with coxibs than with non-selective agents. The trade-off, which emerged from the Vioxx (rofecoxib) withdrawal data, is cardiovascular. COX-2 selective inhibition suppresses prostacyclin (PGI2) synthesis in vascular endothelium — a potent vasodilator and platelet aggregation inhibitor — without equivalently suppressing thromboxane A2 in platelets (which relies on COX-1). The resulting shift in the prostacyclin/thromboxane balance towards thrombosis increases cardiovascular event risk, particularly in patients with pre-existing atherosclerotic disease.</p>
+
+    <blockquote>"The coxib story is the clearest illustration in modern pharmacology of the unintended consequences of isoform selectivity. Fixing one side effect by targeting one enzyme revealed the indispensable role of the other in vascular homeostasis."</blockquote>
+
+    <h3>Renal Effects</h3>
+    <p>Under normal conditions, renal prostaglandins (PGE2, PGI2) play a minor role in maintaining renal perfusion. In states of reduced effective circulating volume — heart failure, cirrhosis, dehydration, hypovolaemia — renal prostaglandin synthesis is upregulated to maintain glomerular filtration by dilating afferent arterioles. NSAID use in these states removes this compensatory mechanism and can precipitate acute kidney injury. This is not a rare edge case — it is a significant cause of preventable AKI in hospitalised patients and in elderly individuals with comorbid cardiovascular or hepatic disease.</p>
+
+    <div class="data-row">
+      <div class="data-cell"><span class="data-num">30B+</span><span class="data-label">NSAID doses dispensed globally per year</span></div>
+      <div class="data-cell"><span class="data-num">~25%</span><span class="data-label">of drug-related GI bleeds attributable to NSAIDs</span></div>
+      <div class="data-cell"><span class="data-num">2</span><span class="data-label">COX isoforms: constitutive (1) and inducible (2)</span></div>
+      <div class="data-cell"><span class="data-num">PPI</span><span class="data-label">co-prescription indicated for high-GI-risk patients on NSAIDs</span></div>
+    </div>
+  </div>
+
+  <div class="piece-footer">
+    <span class="piece-byline">By <strong>Success Oluwasegunfunmi Oloyede</strong> · Pharmacology Explainer Sample</span>
+    <span class="piece-tag">Pharmacology · Medical Ed · NSAIDs</span>
+  </div>
+</article>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PIECE 3 — PUBLIC HEALTH
+═══════════════════════════════════════════════════════ -->
+<article class="piece" id="med3">
+  <div class="piece-header">
+    <div class="piece-num">03</div>
+    <div class="piece-meta-block">
+      <span class="piece-format">Public Health · Health Policy Blog</span>
+      <span class="piece-audience">Audience: Policy Professionals / Informed General Reader</span>
+    </div>
+  </div>
+
+  <h2>Africa's Antimicrobial Resistance Crisis<br><em>Is Not a Drug Problem. It's a Systems Problem.</em></h2>
+  <p class="piece-standfirst">Antimicrobial resistance will kill more people than cancer by 2050. In sub-Saharan Africa, the structural conditions are already in place. The window to act is narrowing.</p>
+
+  <div class="piece-body">
+    <p>The 2016 Review on Antimicrobial Resistance, commissioned by the UK government and led by economist Jim O'Neill, projected that drug-resistant infections would claim 10 million lives annually by 2050 — surpassing cancer as a cause of death — and that sub-Saharan Africa would bear the largest share of that burden. Eight years later, the trajectory has not improved. In several critical respects, it has accelerated.</p>
+
+    <p>Antimicrobial resistance (AMR) occurs when bacteria, fungi, viruses, or parasites evolve mechanisms to survive exposure to the drugs designed to kill them. The evolutionary pressure that drives this adaptation is, overwhelmingly, antibiotic use — appropriate use, inappropriate use, incomplete courses, subtherapeutic dosing, agricultural use, and the environmental contamination that occurs when antibiotic residues enter water systems and soil. The more antibiotics circulate in a system, the faster resistance develops. And in sub-Saharan Africa, antibiotics circulate widely, inconsistently, and largely without the surveillance infrastructure needed to track what is happening.</p>
+
+    <h3>The Structural Drivers</h3>
+    <p>Three structural conditions make sub-Saharan Africa disproportionately vulnerable to AMR proliferation, and none of them are primarily about individual prescribing behaviour:</p>
+
+    <p><strong>Weak diagnostic infrastructure.</strong> In high-income health systems, antibiotic prescribing is increasingly guided by rapid diagnostic tests and microbiological culture results that identify the causative organism and its susceptibility profile before treatment begins. In most of sub-Saharan Africa, this infrastructure does not exist at the point of care where the majority of infections are managed. Clinicians prescribe empirically — which means prescribing broad-spectrum agents that cover the most likely pathogens, because narrow-spectrum treatment requires a precision of diagnosis that the system cannot provide. Empirical prescribing is not poor medicine in resource-constrained contexts; it is rational medicine. But it is medicine that, at scale, creates selection pressure for resistance.</p>
+
+    <p><strong>Unregulated antibiotic access.</strong> In numerous sub-Saharan African countries, antibiotics are available over the counter at pharmacies, patent medicine vendors, and informal retail outlets without prescription. This structure reflects a rational adaptation to a healthcare system where accessing a formal prescription requires cost and time that many patients cannot absorb. The result is antibiotic use without diagnosis, self-medication with incomplete courses, and the widespread use of substandard or falsified antibiotics — which provide enough antibiotic to exert selection pressure without enough to eliminate the target organism.</p>
+
+    <p><strong>High infectious disease burden.</strong> AMR cannot be separated from the broader infectious disease context in which it develops. Sub-Saharan Africa carries a disproportionate global burden of bacterial infections — pneumonia, sepsis, urinary tract infections, typhoid, neonatal infections — that require antibiotic treatment. High treatment need means high antibiotic use. High use, without the diagnostic and stewardship infrastructure to optimise it, means accelerated resistance development.</p>
+
+    <div class="clinical-note">
+      <div class="clinical-note-label">The Resistance Paradox</div>
+      <p>The regions with the greatest need for effective antibiotics are also the regions where the conditions for resistance development are most advanced. AMR does not respect national borders — a resistant strain that emerges in Lagos or Nairobi reaches London or New York within a flight. The global burden is unevenly distributed; the global risk is not.</p>
+    </div>
+
+    <h3>What Effective Response Looks Like</h3>
+    <p>The interventions required are well-understood at a technical level. Point-of-care diagnostic capacity — rapid tests for common bacterial pathogens that can guide appropriate antibiotic selection in primary care settings. National AMR surveillance systems that track resistance patterns in real time and adjust empirical treatment guidelines accordingly. Regulatory enforcement of antibiotic prescription requirements, combined with financial and structural support for patients who currently self-medicate because formal healthcare is inaccessible. Antibiotic stewardship programmes in hospitals, which in high-income countries have demonstrated measurable reductions in resistance rates and healthcare-associated infections.</p>
+
+    <blockquote>"The solutions to AMR in Africa are not technological gaps waiting to be filled by innovation from elsewhere. They are implementation gaps — the distance between what is known and what is resourced, between what guidelines recommend and what health systems can deliver."</blockquote>
+
+    <p>The political economy of AMR is its greatest obstacle. Antibiotics are cheap. The harm they cause through resistance development is diffuse, delayed, and affects populations rather than individuals. These are the worst possible conditions for generating political urgency — which is why the window between understanding the problem and acting on it has been open, and largely unwalked through, for over two decades.</p>
+
+    <div class="data-row">
+      <div class="data-cell"><span class="data-num">10M</span><span class="data-label">projected annual AMR deaths by 2050</span></div>
+      <div class="data-cell"><span class="data-num">~4.95M</span><span class="data-label">deaths associated with AMR in 2019 (Lancet)</span></div>
+      <div class="data-cell"><span class="data-num">#1</span><span class="data-label">sub-Saharan Africa: highest AMR mortality rate per 100k</span></div>
+    </div>
+  </div>
+
+  <div class="piece-footer">
+    <span class="piece-byline">By <strong>Success Oluwasegunfunmi Oloyede</strong> · Public Health Sample</span>
+    <span class="piece-tag">AMR · Public Health · Africa · Policy</span>
+  </div>
+</article>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PIECE 4 — CLINICAL EXPLAINER: Sepsis
+═══════════════════════════════════════════════════════ -->
+<article class="piece" id="med4">
+  <div class="piece-header">
+    <div class="piece-num">04</div>
+    <div class="piece-meta-block">
+      <span class="piece-format">Clinical Explainer · Healthcare Provider Platform</span>
+      <span class="piece-audience">Audience: Nurses, Junior Doctors, Allied Health Professionals</span>
+    </div>
+  </div>
+
+  <h2>Recognising Sepsis Early:<br><em>Why Every Hour Is a Mortality Variable</em></h2>
+  <p class="piece-standfirst">Sepsis kills more people each year than prostate cancer, breast cancer, and HIV combined. The majority of those deaths are preventable with early recognition and timely intervention. The bottleneck is clinical identification.</p>
+
+  <div class="piece-body">
+    <p>Sepsis is not a disease in the conventional sense — it is a syndrome. It does not originate in a single organ or follow a single pathophysiological pathway. It is the body's own immune response, dysregulated and turned against itself, triggered by an infection that the system has lost the capacity to contain. The result is a cascade of inflammatory, coagulatory, and haemodynamic events that, if not interrupted, leads to organ dysfunction and death — sometimes within hours of the first clinical signs.</p>
+
+    <p>The current definition, established by Sepsis-3 (2016), defines sepsis as <em>life-threatening organ dysfunction caused by a dysregulated host response to infection</em>. This replaced earlier SIRS-based criteria (Systemic Inflammatory Response Syndrome), which were sensitive but insufficiently specific — most critically unwell patients met SIRS criteria, making the definition clinically impractical as a discriminator. The Sepsis-3 consensus introduced the SOFA score (Sequential Organ Failure Assessment) as the organ dysfunction marker, and introduced <em>septic shock</em> as a distinct, higher-acuity subset defined by the combination of sepsis, vasopressor requirement to maintain MAP ≥65 mmHg, and serum lactate >2 mmol/L despite adequate volume resuscitation.</p>
+
+    <h3>The Pathophysiology in Brief</h3>
+    <p>When an infection triggers an overwhelming immune response, the consequences are systemic. Pattern recognition receptors on immune cells — particularly Toll-like receptors — detect pathogen-associated molecular patterns (PAMPs) and danger-associated molecular patterns (DAMPs). This triggers a cytokine storm: the release of TNF-α, IL-1β, IL-6, and interferon-γ in quantities that amplify inflammation beyond the localised response required to contain the infection.</p>
+
+    <p>The downstream effects are multi-system:</p>
+    <ul>
+      <li><strong>Cardiovascular:</strong> Vasodilation and increased vascular permeability lead to distributive shock — a state of relative hypovolaemia despite normal or increased cardiac output, with maldistribution of blood flow at the tissue level.</li>
+      <li><strong>Coagulation:</strong> Procoagulant pathways are activated while anticoagulant mechanisms are simultaneously suppressed, producing disseminated intravascular coagulation (DIC) — a paradoxical state of simultaneous thrombosis and haemorrhage.</li>
+      <li><strong>Respiratory:</strong> Cytokine-mediated endothelial damage in the pulmonary vasculature causes increased capillary permeability, pulmonary oedema, and acute respiratory distress syndrome (ARDS).</li>
+      <li><strong>Renal:</strong> Hypoperfusion combined with direct tubular toxicity from inflammatory mediators produces acute kidney injury.</li>
+    </ul>
+
+    <div class="warning-box">
+      <div class="warning-box-label">The Time-Mortality Relationship</div>
+      <p>For every hour of delay in antibiotic administration after septic shock recognition, mortality increases by approximately 7–8% (Kumar et al., Critical Care Medicine). The Surviving Sepsis Campaign Hour-1 Bundle mandates: blood cultures (before antibiotics), broad-spectrum IV antibiotics, 30ml/kg IV crystalloid bolus for hypotension, vasopressors if MAP remains below 65mmHg, and serum lactate measurement. These are not aspirational targets — they are mortality interventions.</p>
+    </div>
+
+    <h3>Clinical Recognition: The qSOFA Screen</h3>
+    <p>The quick SOFA (qSOFA) score was introduced as a bedside screening tool for patients outside the ICU. Three criteria, one point each:</p>
+    <ul>
+      <li>Respiratory rate ≥22 breaths per minute</li>
+      <li>Altered mentation (GCS below baseline)</li>
+      <li>Systolic blood pressure ≤100 mmHg</li>
+    </ul>
+    <p>A qSOFA score of ≥2 in a patient with suspected infection should trigger urgent clinical reassessment, SOFA scoring, and consideration of ICU-level care. qSOFA is a screening tool, not a diagnostic one — its sensitivity is insufficient to rule out sepsis in a patient with only one criterion and a clinical presentation of concern.</p>
+
+    <blockquote>"Sepsis kills in the gap between suspicion and action. The clinician who acts on an early, uncertain presentation saves more lives than the one who waits for certainty that arrives too late."</blockquote>
+
+    <h3>Immediate Management Priorities</h3>
+    <p>The Surviving Sepsis Campaign bundles distil the evidence into time-bound actions. Within one hour of recognition: obtain blood cultures (minimum two sets, one peripheral and one from each indwelling catheter), administer empirical broad-spectrum antibiotics appropriate to the suspected source and local resistance patterns, begin fluid resuscitation if there is hypotension or lactate ≥4 mmol/L. Source control — drainage of abscess, removal of infected device, surgical debridement — should not be delayed beyond the time required to stabilise the patient for the procedure. An uncontrolled source of infection will overwhelm any antimicrobial regimen.</p>
+
+    <div class="data-row">
+      <div class="data-cell"><span class="data-num">11M</span><span class="data-label">sepsis deaths annually (Lancet, 2020)</span></div>
+      <div class="data-cell"><span class="data-num">~20%</span><span class="data-label">of all global deaths attributable to sepsis</span></div>
+      <div class="data-cell"><span class="data-num">7–8%</span><span class="data-label">mortality increase per hour delay in antibiotics</span></div>
+      <div class="data-cell"><span class="data-num">Hour-1</span><span class="data-label">SSC Bundle: the evidence-based mortality intervention</span></div>
+    </div>
+  </div>
+
+  <div class="piece-footer">
+    <span class="piece-byline">By <strong>Success Oluwasegunfunmi Oloyede</strong> · Clinical Explainer Sample</span>
+    <span class="piece-tag">Sepsis · Clinical · Healthcare Providers</span>
+  </div>
+</article>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PIECE 5 — HEALTH TECHNOLOGY
+═══════════════════════════════════════════════════════ -->
+<article class="piece" id="med5">
+  <div class="piece-header">
+    <div class="piece-num">05</div>
+    <div class="piece-meta-block">
+      <span class="piece-format">Health Technology · Digital Health Platform</span>
+      <span class="piece-audience">Audience: Health Tech Professionals / Healthcare Investors</span>
+    </div>
+  </div>
+
+  <h2>AI Diagnostics in Low-Resource Settings:<br><em>Promise, Limits, and What the Evidence Actually Shows</em></h2>
+  <p class="piece-standfirst">Artificial intelligence is being applied to medical diagnosis with unprecedented speed. The results in controlled settings are impressive. The results in the settings where diagnostic capacity is most needed are more complicated.</p>
+
+  <div class="piece-body">
+    <p>The narrative around AI in healthcare diagnostics has two dominant registers. In the optimistic version, machine learning models trained on large datasets outperform specialist physicians at pattern recognition tasks — reading chest X-rays for tuberculosis, grading diabetic retinopathy, detecting malignant skin lesions, identifying ECG abnormalities — and will soon extend expert-level diagnostic capacity to health systems that currently have neither the specialists nor the infrastructure to provide it. In the sceptical version, AI diagnostics are products that perform brilliantly in development environments and fail silently in deployment, particularly when the deployment context differs substantially from the training context. Both versions are, in different respects, accurate.</p>
+
+    <h3>Where the Evidence Is Strong</h3>
+    <p>The strongest evidence for AI diagnostic performance in low-resource settings comes from tuberculosis detection using chest radiography. TB remains the world's leading infectious disease killer, responsible for approximately 1.6 million deaths in 2021. Sputum smear microscopy — the standard diagnostic method at peripheral facilities in high-burden settings — is approximately 50–60% sensitive, missing roughly half of active pulmonary TB cases. AI-powered chest X-ray analysis, using models trained on large annotated datasets, has demonstrated sensitivity exceeding 90% in several validation studies, with performance comparable to radiologist review.</p>
+
+    <p>Critically, AI-based chest X-ray screening has been validated in field conditions in high-burden settings — Cambodia, Vietnam, South Africa, Nigeria — using portable digital X-ray units. The programmatic evidence from national TB programmes that have integrated AI triage suggests it can increase case detection rates, reduce the burden on laboratory services, and shorten time from presentation to treatment initiation. These are outcomes that matter at a population level.</p>
+
+    <div class="clinical-note">
+      <div class="clinical-note-label">Deployment Reality</div>
+      <p>A model trained on chest X-rays from high-income country hospital PACS systems and validated on similar datasets will not perform equivalently on images from a portable battery-powered unit in a primary care facility with inconsistent X-ray technique, variable patient positioning, and a disease distribution that differs from the training population. Dataset shift is the single most important reason that AI diagnostic models underperform in deployment relative to validation studies.</p>
+    </div>
+
+    <h3>The Dataset Bias Problem</h3>
+    <p>The majority of large-scale medical AI training datasets are constructed from health systems in the United States, Europe, and China. These datasets reflect the patient populations, disease distributions, imaging equipment, clinical workflows, and documentation standards of those systems. When models trained on this data are applied in sub-Saharan Africa, South Asia, or rural Southeast Asia, they encounter a fundamentally different data distribution — different comorbidity patterns, different disease prevalence, different imaging characteristics, different demographic features.</p>
+
+    <p>The consequences can be clinically significant. A diabetic retinopathy model trained predominantly on images from one ethnic population may show reduced sensitivity for early retinopathy in another population with different fundal pigmentation characteristics. A sepsis prediction model trained on EHR data from a well-resourced US academic medical centre will make predictions based on laboratory values, vital sign patterns, and documentation structures that simply do not exist in the clinical records of a district hospital in rural Nigeria. The model does not fail because the underlying biology is different. It fails because the data it was trained to interpret is different.</p>
+
+    <h3>What Genuine Deployment Requires</h3>
+    <p>The gap between AI diagnostic performance in validation studies and AI diagnostic performance in real-world deployment in low-resource settings will not close through better algorithms alone. It requires:</p>
+    <ul>
+      <li><strong>Local dataset contribution:</strong> Training and validation data that represents the specific populations, equipment, and clinical contexts in which deployment is intended. This requires investment in data infrastructure and annotation capacity in the target settings — investment that is rarely built into AI development timelines or budgets.</li>
+      <li><strong>Prospective deployment studies:</strong> Evidence from randomised or quasi-experimental studies measuring clinical outcomes — not just diagnostic accuracy metrics — in real deployment conditions. Sensitivity and specificity measured in retrospective validation tell you how the model performs on labelled images. They do not tell you what happens to patient outcomes when the model is integrated into an actual clinical workflow.</li>
+      <li><strong>Integration with clinical systems:</strong> AI diagnostic tools function as decision support, not autonomous diagnosticians. Their value depends on integration with existing clinical pathways, clear protocols for acting on AI outputs, and training for the clinicians who use them. A tool that produces an output that clinicians do not know how to interpret or act on delivers no clinical benefit regardless of its diagnostic accuracy.</li>
+    </ul>
+
+    <blockquote>"The question for AI in global health diagnostics is not 'can it work?' — the evidence that it can, under the right conditions, is substantial. The question is 'will it be deployed in a way that generates the conditions for it to work?' That question is answered by procurement decisions, implementation science, and political will — not by model architecture."</blockquote>
+
+    <div class="data-row">
+      <div class="data-cell"><span class="data-num">>90%</span><span class="data-label">sensitivity achieved by AI chest X-ray for TB in field studies</span></div>
+      <div class="data-cell"><span class="data-num">1.6M</span><span class="data-label">TB deaths annually — the disease AI diagnostics targets most</span></div>
+      <div class="data-cell"><span class="data-num">~45B</span><span class="data-label">USD projected global AI in healthcare market by 2026</span></div>
+    </div>
+  </div>
+
+  <div class="piece-footer">
+    <span class="piece-byline">By <strong>Success Oluwasegunfunmi Oloyede</strong> · Health Technology Sample</span>
+    <span class="piece-tag">Health Tech · AI · Global Health · Digital Health</span>
+  </div>
+</article>
+
+
+<!-- CTA -->
+<section class="cta">
+  <h2>Clinical training.<br><em>Editorial precision.</em></h2>
+  <p>A medical writer who understands the science from the inside — and can translate it for any audience that needs it.</p>
+  <div class="cta-buttons">
+    <a class="cta-btn primary" href="mailto:oloyedesuccess64@gmail.com">Commission medical content</a>
+    <a class="cta-btn secondary" href="https://linkedin.com/in/success-oloyede-249109303" target="_blank">LinkedIn</a>
+    <a class="cta-btn secondary" href="tel:+2349030184102">+234 903 018 4102</a>
+  </div>
+</section>
+
+</body>
+</html>
